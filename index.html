@@ -16,7 +16,7 @@
       s.parentNode.insertBefore(hm, s);
     })();
   </script>
-  <link rel="stylesheet" href="assets/academic-glass.css?v=20261211-29">
+  <link rel="stylesheet" href="assets/academic-glass.css?v=20261211-49">
   <script>
     try { document.documentElement.dataset.theme = localStorage.getItem('wrs-theme') || 'light'; } catch (_) {}
   </script>
@@ -56,7 +56,7 @@
                     <rect x="3" y="5" width="18" height="14" rx="2"></rect>
                     <path d="m3 7 9 6 9-6"></path>
                   </svg></a>
-<a aria-label="CV" data-hint="CV" href="assets/cv/Rongsheng_Resume.pdf" target="_blank" rel="noopener">
+<a aria-label="CV" data-hint="CV" href="assets/cv/Rongsheng_Resume.pdf" aria-haspopup="dialog" aria-controls="pdfModal">
                   <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"></path>
                     <path d="M14 2v6h6"></path>
@@ -69,10 +69,8 @@
                   </svg></a>
 <a aria-label="RedNote (10k)" data-hint="RedNote (10k)" target="_blank" rel="noopener noreferrer" href="https://xhslink.com/m/5WqNAN6o8Pm">
                   <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="4" y="4" width="16" height="16" rx="4"></rect>
-                    <path d="M8 9h8"></path>
-                    <path d="M8 13h8"></path>
-                    <path d="M8 17h5"></path>
+                    <path d="M6 6h1.2l1.4-2.1A2 2 0 0 1 10.3 3h3.4a2 2 0 0 1 1.7.9L16.8 6H18a4 4 0 0 1 4 4v6.5a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4Z"/>
+                    <path fill="currentColor" stroke="none" d="M12 17.6c-1.2-1-5-3.4-5-6a2.8 2.8 0 0 1 5-1.7 2.8 2.8 0 0 1 5 1.7c0 2.6-3.8 5-5 6Z"/>
                   </svg></a>
 <a aria-label="Google Scholar" data-hint="Google Scholar" target="_blank" rel="noopener noreferrer" href="https://scholar.google.com/citations?user=SSaBaioAAAAJ&hl=en">
                   <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
@@ -86,7 +84,23 @@
 </nav>
     </div>
     <div class="profile-meta"><a href="mailto:rongshengwang@link.cuhk.edu.cn">rongshengwang@link.cuhk.edu.cn</a>
-    <div class="metrics"><img src="https://img.shields.io/endpoint?url=https://w-r-s.github.io/assets/gs_data_shieldsio.json&logo=Google%20Scholar&logoColor=white&labelColor=1550B8&color=0875E1&style=flat&label=citations" height="20" alt="Google Scholar citations"/> <img src="https://img.shields.io/endpoint?url=https://w-r-s.github.io/assets/stars_data_shieldsio.json&logo=github&logoColor=white&labelColor=C84409&color=FF851B&style=flat&label=stars" height="20" alt="GitHub stars"></div></div>
+    <div class="metrics"><img src="https://img.shields.io/endpoint?url=https://w-r-s.github.io/assets/gs_data_shieldsio.json&logo=Google%20Scholar&logoColor=white&labelColor=1550B8&color=0875E1&style=flat&label=citations" height="20" alt="Google Scholar citations"/> <img src="https://img.shields.io/endpoint?url=https://w-r-s.github.io/assets/stars_data_shieldsio.json&logo=github&logoColor=white&labelColor=C84409&color=FF851B&style=flat&label=stars" height="20" alt="GitHub stars"></div>
+    <div class="intro-launch">
+    <button id="intro-play" type="button" aria-haspopup="dialog" aria-controls="intro-story">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="12" fill="currentColor"/>
+        <path fill="var(--page)" d="M9.4 7.9a.65.65 0 0 1 1-.55l6.25 4.1a.65.65 0 0 1 0 1.1l-6.25 4.1a.65.65 0 0 1-1-.55Z"/>
+      </svg>
+      <span lang="en">Meet me</span>
+      <span class="intro-line" aria-hidden="true">
+        <svg viewBox="0 0 64 22" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path vector-effect="non-scaling-stroke" d="M-64 11 h12 q2 0 3-2 t3 0 q1 2 3 2 h3 l2 3 3-12 4 16 3-7 h4 c3 0 3-3.5 6-3.5 s3 3.5 6 3.5 h12 h12 q2 0 3-2 t3 0 q1 2 3 2 h3 l2 3 3-12 4 16 3-7 h4 c3 0 3-3.5 6-3.5 s3 3.5 6 3.5 h12"/>
+        </svg>
+      </span>
+      <time datetime="PT52S">0:52</time>
+    </button>
+    </div>
+    </div>
   </aside>
   <div class="biography">
     <div class="profile-names">
@@ -118,6 +132,110 @@
 			</p>
   </div>
 </section>
+  <dialog id="intro-story" lang="zh-CN" aria-label="认识王荣胜">
+    <div class="intro-sky" aria-hidden="true"><canvas id="intro-flock"></canvas></div>
+    <header>
+      <div class="intro-track" aria-hidden="true"></div>
+      <div class="intro-lang" role="group" aria-label="介绍语言 / Language">
+        <button type="button" data-lang="zh-CN" lang="zh-CN" aria-label="中文" aria-pressed="true">中</button>
+        <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+      </div>
+      <button type="button" data-action="close" autofocus><b>跳过</b> <span aria-hidden="true">×</span></button>
+    </header>
+    <div class="intro-scenes" aria-live="polite" aria-atomic="true">
+      <section class="work-scene" data-backdrop="dawn" data-seconds="8">
+        <img src="images/my/wrs-hd.jpeg" alt="" width="88" height="88">
+        <h2 data-en="Rongsheng Wang">王荣胜</h2>
+        <ul class="intro-work">
+          <li>
+            <h3 data-en="Doctoral studies">博士研究</h3>
+            <p data-en="Rongsheng is a second-year Ph.D. student at CUHK-Shenzhen working on trustworthy medical AI and AI agent systems.">香港中文大学（深圳）二年级博士研究生，探索推进可信的医疗 AI 和 Agent 系统。</p>
+          </li>
+          <li>
+            <h3 data-en="Lab and advisor">实验室与导师</h3>
+            <p><span data-en="He is a member of ">隶属 </span><a class="intro-project" href="https://freedomintelligence.github.io/" target="_blank" rel="noopener noreferrer" data-en="FreedomAI Lab">FreedomAI 实验室</a><span data-en=", advised by Prof. ">，师从</span><a class="intro-project" href="https://wabyking.github.io/old.html" target="_blank" rel="noopener noreferrer" data-en="Benyou Wang">王本友</a><span data-en=".">教授。</span></p>
+          </li>
+          <li>
+            <h3 data-en="Research internship">研究实习</h3>
+            <p><span data-en="He is currently a post-training intern at ">现于</span><a class="intro-project" href="https://www.baichuan-ai.com/" target="_blank" rel="noopener noreferrer" data-en="Baichuan">百川智能</a><span data-en=" in Zhongguancun, Beijing.">（北京中关村）担任后训练实习生。</span></p>
+          </li>
+        </ul>
+      </section>
+      <section class="work-scene" data-backdrop="hospital" data-seconds="20" hidden>
+        <h2 data-en="What I’m working on">我在做什么</h2>
+        <ul class="intro-work">
+          <li>
+            <h3 data-en="Medical LLMs for Real-World Clinical Practice">迈向真实临床的医疗大模型</h3>
+            <p data-en="This research explores how medical AI agents can plan autonomously, adapt decisions as clinical conditions change, and coordinate multiple tools to handle complex, long-horizon, high-stakes tasks in real clinical settings.">面向真实临床环境中的复杂、长程与高风险任务，探索具备自主规划、动态决策与多工具协同能力的医疗 Agent 系统。</p>
+          </li>
+          <li>
+            <h3>Hospital World</h3>
+            <p data-en="Hospital World uses multi-agent simulation in a hospital-scale digital twin to study how departments coordinate and how a single clinical decision shapes the rest of a patient’s care.">构建医院级数字孪生环境，依托多智能体仿真刻画跨科室协同，剖析单点诊疗决策对全局患者路径的级联效应。</p>
+          </li>
+          <li>
+            <h3 data-en="Rare Diseases">罕见病</h3>
+            <p data-en="When early signs of a rare disease resemble those of common conditions, which clues in high-dimensional clinical data could help physicians distinguish them sooner?">当罕见病的早期表型隐匿于常见病谱系之中，如何从高维临床信号中萃取判别性线索，将早期诊断窗口前移？</p>
+          </li>
+          <li>
+            <h3 data-en="RedNote">小红书</h3>
+            <p data-en="Rongsheng follows the latest developments and shares worthwhile research on RedNote to bring more attention to interesting work.">关注前沿进展，发掘和分享有价值的研究，让更多有趣的工作被看见、被关注。</p>
+          </li>
+        </ul>
+      </section>
+      <section class="work-scene" data-backdrop="life" data-seconds="10" hidden>
+        <h2 data-en="Recent research">近期研究进展</h2>
+        <ul class="intro-work">
+          <li>
+            <h3 data-en="Publications">论文录用</h3>
+            <p data-en="NeurIPS 2026 accepted two papers, including MedIGen, which aims to improve the reliability and semantic fidelity of generated medical illustrations.">两篇论文获 NeurIPS 2026 接收，其中 MedIGen 着力提升医学插图生成的可靠性与语义保真度。</p>
+          </li>
+          <li>
+            <h3><a class="intro-project" href="https://freedomintelligence.github.io/BodyVista/" target="_blank" rel="noopener noreferrer">BodyVista ↗</a></h3>
+            <p data-en="An open-source, interactive anatomy viewer for examining structures from multiple angles, creating cross sections and taking quantitative measurements.">开源的交互式人体解剖可视化工具，支持多视角观测、剖切与结构量化测量。</p>
+          </li>
+          <li>
+            <h3 data-en="Building high-value medical datasets">高价值医疗数据构建</h3>
+            <p data-en="This research explores how advances in AI can improve healthcare, with a focus on building and curating high-value medical datasets.">致力于探索前沿智能赋能医疗的演进路径，核心聚焦高价值医疗数据的构建与沉淀。</p>
+          </li>
+        </ul>
+      </section>
+      <section class="work-scene" data-backdrop="galaxies" data-seconds="7" hidden>
+        <h2 data-en="Exchange and Collaboration">交流合作</h2>
+        <ul class="intro-work">
+          <li>
+            <h3 data-en="What makes a good collaborator?">期待怎样的伙伴</h3>
+            <p data-en="Rongsheng values collaborators who take initiative and think deeply, question assumptions, and revise their views when the evidence calls for it.">期待与有自驱力、善于深入思考的人合作，能主动提出问题、追问背后的原因，也愿意根据证据修正判断。</p>
+          </li>
+          <li>
+            <h3 data-en="What could we explore together?">一起探索什么</h3>
+            <p data-en="A puzzling clinical observation or an unexpected experimental result can lead to a fascinating question. The aim is to test the answers in real-world settings.">从临床中难以解释的现象、实验中出乎意料的结果出发，一起探索真实而有趣的问题，让研究成果经得起实践检验。</p>
+          </li>
+        </ul>
+      </section>
+      <section class="work-scene" data-backdrop="horizon" data-seconds="7" hidden>
+        <h2 lang="en">Keep Exploring.</h2>
+        <ul class="intro-work">
+          <li>
+            <h3 data-en="Research internships">研究实习</h3>
+            <p data-en="Rongsheng is open to research internships in medical language models, clinical AI agents, and multimodal learning. If your team works in these areas, he’d love to hear about your projects.">对医疗大模型、临床智能体和多模态学习方向的研究实习机会持开放态度。如果你的团队也在探索这些方向，欢迎来信聊聊正在做的项目。</p>
+          </li>
+          <li>
+            <h3 data-en="Let’s talk">交流邀请</h3>
+            <p data-en="Have a paper you’d like to discuss, a clinical puzzle, or an early research idea? Send a few lines by email to set up a chat.">有想讨论的论文、临床中遇到的难题，或是刚萌芽的研究想法？欢迎在邮件里简单介绍一下，约个时间聊聊。</p>
+          </li>
+        </ul>
+        <a class="intro-contact" href="mailto:rongshengwang@link.cuhk.edu.cn"><span data-en="Send an email">邮件联系</span> <span aria-hidden="true">↗</span></a>
+      </section>
+    </div>
+    <div class="intro-bottom">
+      <div class="intro-algorithm"><span lang="en">Powered by</span> <a target="_blank" rel="noopener noreferrer"></a></div>
+    <div class="intro-controls">
+      <button type="button" data-action="prev" aria-label="Previous slide">←</button>
+      <button type="button" data-action="pause">Pause</button>
+      <button type="button" data-action="next" aria-label="Next slide">→</button>
+    </div>
+    </div>
+  </dialog>
   <main id="academic-content">
 <section id="news" class="reading-section">
   <h2>News</h2>
@@ -1067,6 +1185,12 @@
       background:rgba(0,0,0,0.1);
       color:#222;
     }
+    #pdfModal .pdf-topbar {background:var(--surface);color:var(--ink);gap:12px}
+    #pdfModal .pdf-topbar span {flex:1}
+    #pdfModal .pdf-topbar a {font-size:13px;color:var(--link);white-space:nowrap}
+    #cvPages {height:calc(100% - 41px);overflow:auto;overscroll-behavior:contain;background:#ddd}
+    #cvPages img {display:block;width:100%;height:auto;background:white}
+    #cvPages img + img {margin-top:8px}
     #pdfModal iframe {
       width:100%;
       height:calc(100% - 40px);
@@ -1081,13 +1205,15 @@
     }
   </style>
 
-  <div id="pdfModal">
+  <div id="pdfModal" role="dialog" aria-modal="true" aria-labelledby="pdfModalTitle">
     <div class="pdf-container">
       <div class="pdf-topbar">
         <span id="pdfModalTitle"></span>
-        <button class="pdf-close-btn" id="pdfModalClose" title="Close">&times;</button>
+        <a id="cvDownload" href="assets/cv/Rongsheng_Resume.pdf" download hidden>Download PDF</a>
+        <button class="pdf-close-btn" id="pdfModalClose" aria-label="Close preview" title="Close">&times;</button>
       </div>
-      <iframe id="pdfModalFrame" src=""></iframe>
+      <div id="cvPages" hidden tabindex="0" aria-label="CV pages"></div>
+      <iframe id="pdfModalFrame" title="PDF preview"></iframe>
     </div>
   </div>
 
@@ -1099,22 +1225,46 @@
       var title = document.getElementById('pdfModalTitle');
       var closeBtn = document.getElementById('pdfModalClose');
 
-      function openPdf(url) {
+      var pages = document.getElementById('cvPages');
+      var download = document.getElementById('cvDownload');
+      var closeTimer, opener;
+      function openPdf(url, link) {
+        clearTimeout(closeTimer);
+        opener = link;
         // Show filename in topbar
         var name = decodeURIComponent(url.split('/').pop());
         title.textContent = name;
-        frame.src = url;
+        var isCV = link.href === download.href;
+        pages.hidden = download.hidden = !isCV;
+        frame.hidden = isCV;
+        if (isCV) {
+          title.textContent = 'Rongsheng Wang · CV';
+          if (!pages.childElementCount) {
+            for (var i = 1; i <= 2; i++) {
+              var page = new Image();
+              page.alt = 'Rongsheng Wang CV, page ' + i + ' of 2';
+              page.src = 'assets/cv/resume-page-' + i + '.png';
+              pages.appendChild(page);
+            }
+          }
+          pages.scrollTop = 0;
+        } else {
+          frame.src = url;
+        }
         modal.style.display = 'flex';
         // Trigger reflow then animate in
         modal.offsetHeight;
         modal.classList.add('active');
+        closeBtn.focus({preventScroll:true});
         document.body.style.overflow = 'hidden';
       }
       function closePdf() {
+        if (!modal.classList.contains('active')) return;
         modal.classList.remove('active');
-        setTimeout(function() {
+        if (opener) opener.focus({preventScroll:true});
+        closeTimer = setTimeout(function() {
           modal.style.display = 'none';
-          frame.src = '';
+          frame.removeAttribute('src');
         }, 250);
         document.body.style.overflow = '';
       }
@@ -1129,12 +1279,12 @@
       // Intercept local PDF links
       document.addEventListener('click', function(e) {
         var link = e.target.closest('a[href$=".pdf"]');
-        if (!link || link.closest('.portrait-dock')) return;
+        if (!link || link.hasAttribute('download')) return;
         var href = link.getAttribute('href');
         // Only intercept local PDF links (assets/, pdf/), skip external URLs
         if (href && !href.startsWith('http')) {
           e.preventDefault();
-          openPdf(href);
+          openPdf(href, link);
         }
       });
     })();
@@ -1237,7 +1387,7 @@
       scheduleIdle(deferClustrmaps);
     })();
   </script>
-  <script src="assets/academic-glass.js?v=20261211-13"></script>
+  <script src="assets/academic-glass.js?v=20261211-29"></script>
 </body>
 <!-- <footer>
 <script type='text/javascript' id='clustrmaps' src='//cdn.clustrmaps.com/map_v2.js?cl=99b2b5&w=200&t=tt&d=w1jsZcYWX6uhqj7qrDV6Yu5EWXmHKKNJ4FzY6TnXcWs&co=f8f9fa&ct=b32b42'></script>
