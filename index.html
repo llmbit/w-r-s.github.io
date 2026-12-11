@@ -1078,7 +1078,7 @@
     <div class="mountain-stage">
       <picture id="random-mountain-picture">
         <source type="image/webp" srcset="images/experience/background-960.webp 960w, images/experience/background-1440.webp 1440w, images/experience/background-1920.webp 1920w" sizes="100vw">
-        <img class="mountain-img" src="images/experience/background.jpeg" alt="Snowy mountain landscape" loading="lazy" decoding="async" fetchpriority="low"
+        <img class="mountain-img" src="images/experience/background.jpeg" alt="" loading="lazy" decoding="async" fetchpriority="low"
              onerror="this.style.display='none'; this.closest('picture').nextElementSibling.style.display='block';">
       </picture>
       <div class="mountain-fallback" style="display:none;"></div>
@@ -1333,10 +1333,38 @@
           fallback: 'images/experience/background.jpeg',
           webp: 'images/experience/background-960.webp 960w, images/experience/background-1440.webp 1440w, images/experience/background-1920.webp 1920w'
         },
-        { fallback: 'images/experience/background-mountain.png' }
+        { fallback: 'images/experience/background-mountain.png' },
+        { fallback: 'images/experience/footer-fjord.webp', focus: '32%' },
+        { fallback: 'images/experience/footer-dunes.webp', focus: '63%' },
+        { fallback: 'images/experience/footer-coast.webp', focus: '17%' },
+        { fallback: 'images/experience/footer-rings.webp', focus: '84%' },
+        { fallback: 'images/experience/footer-forest.webp', focus: '30%' },
+        { fallback: 'images/experience/footer-volcano.webp', focus: '86%' },
+        { fallback: 'images/experience/footer-bamboo.webp', focus: '18%' },
+        { fallback: 'images/experience/footer-whale.webp', focus: '22%' }
       ];
-      var selected = landscapes[Math.floor(Math.random() * landscapes.length)];
 
+      // Draw without replacement, including across visits in the same browser.
+      const key = 'footer-landscapes-seen-v1';
+      let seen = [];
+      try {
+        const saved = JSON.parse(localStorage.getItem(key));
+        if (Array.isArray(saved)) seen = saved;
+      } catch (_) { /* Storage may be unavailable or contain invalid JSON. */ }
+
+      let choices = landscapes.filter(item => !seen.includes(item.fallback));
+      if (!choices.length) {
+        const last = seen[seen.length - 1];
+        choices = landscapes.filter(item => item.fallback !== last || landscapes.length === 1);
+        seen = [];
+      }
+      const selected = choices[Math.floor(Math.random() * choices.length)];
+      seen.push(selected.fallback);
+      try {
+        localStorage.setItem(key, JSON.stringify(seen));
+      } catch (_) { /* Keep the selected image even when storage is blocked. */ }
+
+      image.style.objectPosition = (selected.focus || '50%') + ' center';
       image.src = selected.fallback;
       if (selected.webp) {
         source.type = 'image/webp';
